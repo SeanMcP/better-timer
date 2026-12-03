@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  :root { --bg: #111; --fg: #eee; --dim: #666; --btn: rgb(255 255 255 / .12); --accent: #e53935; --on-accent: #fff; --gap: 10px; }
+  :root { --bg: #111; --fg: #eee; --dim: #666; --btn: rgb(255 255 255 / .12); --accent: #757575; --on-accent: #fff; --gap: 10px; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
     font-family: system-ui, sans-serif; user-select: none; overscroll-behavior: none; }
@@ -227,7 +227,7 @@ function tick() {
   document.title = done ? 'Done!' : text + ' · Better Timer';
 }
 
-// Draw the red wedge for a 0..1 fraction, sweeping counterclockwise from 12 o'clock
+// Draw the accent wedge for a 0..1 fraction, sweeping counterclockwise from 12 o'clock
 // (like a Time Timer). Its radius matches the ring's center line.
 const slice = $('#pie .slice');
 function drawPie(frac) {
@@ -352,7 +352,7 @@ const COLORS = {
   gray:   { bg: '#757575', on: '#fff' },
   white:  { bg: '#eeeeee', on: '#111' },
 };
-let color = 'red';
+let color = 'gray';
 try { const saved = localStorage.getItem('color'); if (Object.hasOwn(COLORS, saved)) color = saved; } catch {}
 for (const [name, { bg }] of Object.entries(COLORS)) {
   const b = document.createElement('button');
